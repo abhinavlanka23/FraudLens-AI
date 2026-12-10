@@ -1,0 +1,4 @@
+# FraudLens AI v1.1 — Member 2 Dependencies
+# Member 2 uses Python 3.9+ standard library only at runtime.
+# Optional test runner (standard library unittest also works out of the box):
+pytest>=7.0.0

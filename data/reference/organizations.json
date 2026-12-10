@@ -1,0 +1,30 @@
+[
+  {
+    "organization_name": "Example Ltd",
+    "authoritative_domains": [
+      "example.invalid"
+    ],
+    "source_type": "SYNTHETIC_DEMO",
+    "source_reference": "ORG-001",
+    "is_synthetic": true
+  },
+  {
+    "organization_name": "Northstar Logistics Pvt Ltd",
+    "authoritative_domains": [
+      "northstar-logistics.invalid",
+      "pay.northstar-logistics.invalid"
+    ],
+    "source_type": "SYNTHETIC_DEMO",
+    "source_reference": "ORG-002",
+    "is_synthetic": true
+  },
+  {
+    "organization_name": "Apex Manufacturing Co",
+    "authoritative_domains": [
+      "apex-mfg.invalid"
+    ],
+    "source_type": "SYNTHETIC_DEMO",
+    "source_reference": "ORG-003",
+    "is_synthetic": true
+  }
+]
