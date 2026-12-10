@@ -1,0 +1,100 @@
+{
+  "submission": {
+    "contract_version": "1.1",
+    "submission_id": "DEMO-03",
+    "submitted_at": "2026-12-10T15:00:00Z",
+    "channel": "email",
+    "content": {
+      "subject": "Demo",
+      "body": "Please pay invoice INV-104.",
+      "urls": [],
+      "raw_headers": null
+    },
+    "sender": {
+      "sender_id": "SENDER-01",
+      "display_name": "Accounts Team",
+      "email_address": "accounts@example.invalid",
+      "phone_number": null,
+      "claimed_organization": "Example Ltd",
+      "known_sender": "unknown"
+    },
+    "context": {
+      "user_initiated_contact": "unknown",
+      "expected_communication": "unknown",
+      "claimed_transaction_id": "TX-101",
+      "vendor_id": "VENDOR-101",
+      "invoice_id": "INV-104",
+      "beneficiary_id": "BEN-001",
+      "amount_minor": 3200000,
+      "currency": "INR"
+    },
+    "attachments": [],
+    "provenance": {
+      "input_mode": "synthetic_demo",
+      "is_synthetic_demo": true
+    }
+  },
+  "analysis_context": {
+    "mailbox_events": [],
+    "session_events": [],
+    "erp_master_data_events": [
+      {
+        "event_id": "ERP-BASE",
+        "event_type": "BENEFICIARY_ADDED",
+        "vendor_id": "VENDOR-101",
+        "occurred_at": "2026-12-01T09:00:00Z",
+        "field_name": "beneficiary_id",
+        "old_value_reference": null,
+        "new_value_reference": "BEN-001",
+        "changed_by": "USER-07",
+        "independently_verified": "yes",
+        "source_type": "SYNTHETIC_DEMO",
+        "source_reference": "ERP-BASE",
+        "verified_at": "2026-12-01T10:00:00Z",
+        "verification_method": "out_of_band_known_contact",
+        "verification_reference": "VERIFY-001"
+      }
+    ],
+    "payment_history": [
+      {
+        "payment_id": "PAY-001",
+        "vendor_id": "VENDOR-101",
+        "invoice_id": "INV-104",
+        "beneficiary_id": "BEN-001",
+        "amount_minor": 3200000,
+        "currency": "INR",
+        "occurred_at": "2026-12-10T11:00:00Z",
+        "status": "PAID",
+        "source_type": "SYNTHETIC_DEMO",
+        "source_reference": "ERP-PAY-001"
+      }
+    ],
+    "organization_reference_data": [
+      {
+        "organization_name": "Example Ltd",
+        "authoritative_domains": [
+          "example.invalid"
+        ],
+        "source_type": "SYNTHETIC_DEMO",
+        "source_reference": "ORG-001",
+        "is_synthetic": true
+      }
+    ],
+    "execution_mode": "demo"
+  },
+  "expected": {
+    "overall_outcome": "REVIEW_REQUIRED",
+    "policy_triggers": [
+      "POL-004"
+    ],
+    "required_fail_codes": [
+      "DUPLICATE_INVOICE"
+    ],
+    "required_unknown_codes": [
+      "AUTH_HEADERS_MISSING",
+      "SPF_DKIM_DMARC_RESULT"
+    ],
+    "risk_score": null,
+    "is_synthetic_demo": true
+  }
+}
