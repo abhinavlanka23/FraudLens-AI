@@ -1,0 +1,70 @@
+{
+  "submission": {
+    "contract_version": "1.1",
+    "submission_id": "DEMO-01",
+    "submitted_at": "2026-12-10T15:00:00Z",
+    "channel": "email",
+    "content": {
+      "subject": "Demo",
+      "body": "Please reply with your OTP now.",
+      "urls": [],
+      "raw_headers": null
+    },
+    "sender": {
+      "sender_id": "SENDER-01",
+      "display_name": "Accounts Team",
+      "email_address": "accounts@example.invalid",
+      "phone_number": null,
+      "claimed_organization": "Example Ltd",
+      "known_sender": "unknown"
+    },
+    "context": {
+      "user_initiated_contact": "unknown",
+      "expected_communication": "unknown",
+      "claimed_transaction_id": null,
+      "vendor_id": null,
+      "invoice_id": null,
+      "beneficiary_id": null,
+      "amount_minor": null,
+      "currency": null
+    },
+    "attachments": [],
+    "provenance": {
+      "input_mode": "synthetic_demo",
+      "is_synthetic_demo": true
+    }
+  },
+  "analysis_context": {
+    "mailbox_events": [],
+    "session_events": [],
+    "erp_master_data_events": [],
+    "payment_history": [],
+    "organization_reference_data": [
+      {
+        "organization_name": "Example Ltd",
+        "authoritative_domains": [
+          "example.invalid"
+        ],
+        "source_type": "SYNTHETIC_DEMO",
+        "source_reference": "ORG-001",
+        "is_synthetic": true
+      }
+    ],
+    "execution_mode": "demo"
+  },
+  "expected": {
+    "overall_outcome": "HIGH_RISK",
+    "policy_triggers": [
+      "POL-002"
+    ],
+    "required_fail_codes": [
+      "SECRET_DISCLOSURE_REQUEST"
+    ],
+    "required_unknown_codes": [
+      "AUTH_HEADERS_MISSING",
+      "SPF_DKIM_DMARC_RESULT"
+    ],
+    "risk_score": null,
+    "is_synthetic_demo": true
+  }
+}
