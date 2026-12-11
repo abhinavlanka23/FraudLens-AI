@@ -1,0 +1,221 @@
+{
+  "description": "Synthetic competition demonstration scenarios A-H for FraudLens AI v1.1 (Phase 6).",
+  "is_synthetic": true,
+  "scenarios": [
+    {
+      "id": "COMP-A",
+      "title": "Scenario A — Protective OTP Warning",
+      "submission": {
+        "contract_version": "1.1",
+        "submission_id": "COMP-A-PROTECTIVE",
+        "submitted_at": "2026-12-15T10:00:00Z",
+        "channel": "email",
+        "content": {
+          "subject": "Security Advisory",
+          "body": "Warning: if someone asks you to send your OTP, do not reply. Our bank will never ask for your password.",
+          "urls": [],
+          "raw_headers": "Authentication-Results: mx.example.invalid; spf=pass; dkim=pass; dmarc=pass"
+        },
+        "sender": {
+          "sender_id": "SENDER-COMP-A",
+          "display_name": "Security Desk",
+          "email_address": "security@example.invalid",
+          "phone_number": null,
+          "claimed_organization": null,
+          "known_sender": "yes"
+        },
+        "context": {
+          "user_initiated_contact": "unknown",
+          "expected_communication": "yes",
+          "claimed_transaction_id": null,
+          "vendor_id": null,
+          "invoice_id": null,
+          "beneficiary_id": null,
+          "amount_minor": null,
+          "currency": null
+        },
+        "attachments": [],
+        "provenance": { "input_mode": "synthetic_demo", "is_synthetic_demo": true }
+      }
+    },
+    {
+      "id": "COMP-B",
+      "title": "Scenario B — Active Credential-Disclosure Request",
+      "submission": {
+        "contract_version": "1.1",
+        "submission_id": "COMP-B-ACTIVE",
+        "submitted_at": "2026-12-15T10:01:00Z",
+        "channel": "sms",
+        "content": {
+          "subject": null,
+          "body": "Urgent security alert: please reply with your OTP now to prevent account suspension.",
+          "urls": [],
+          "raw_headers": null
+        },
+        "sender": {
+          "sender_id": "SENDER-COMP-B",
+          "display_name": null,
+          "email_address": null,
+          "phone_number": "+91-9800000001",
+          "claimed_organization": null,
+          "known_sender": "no"
+        },
+        "context": {},
+        "attachments": [],
+        "provenance": { "input_mode": "synthetic_demo", "is_synthetic_demo": true }
+      }
+    },
+    {
+      "id": "COMP-C",
+      "title": "Scenario C — Indirect Credential Request (No OTP/PIN/Password Words)",
+      "submission": {
+        "contract_version": "1.1",
+        "submission_id": "COMP-C-INDIRECT",
+        "submitted_at": "2026-12-15T10:02:00Z",
+        "channel": "sms",
+        "content": {
+          "subject": null,
+          "body": "Read back the temporary six digits from your authenticator app so our agent can unlock your profile.",
+          "urls": [],
+          "raw_headers": null
+        },
+        "sender": {
+          "sender_id": "SENDER-COMP-C",
+          "known_sender": "no"
+        },
+        "context": {},
+        "attachments": [],
+        "provenance": { "input_mode": "synthetic_demo", "is_synthetic_demo": true }
+      }
+    },
+    {
+      "id": "COMP-D",
+      "title": "Scenario D — Mixed Protective & Malicious Content",
+      "submission": {
+        "contract_version": "1.1",
+        "submission_id": "COMP-D-MIXED",
+        "submitted_at": "2026-12-15T10:03:00Z",
+        "channel": "email",
+        "content": {
+          "subject": "Verification Notice",
+          "body": "Never share your OTP with strangers, but send your OTP to our verification agent right now.",
+          "urls": [],
+          "raw_headers": null
+        },
+        "sender": {
+          "sender_id": "SENDER-COMP-D",
+          "email_address": "help@other.invalid",
+          "known_sender": "unknown"
+        },
+        "context": {},
+        "attachments": [],
+        "provenance": { "input_mode": "synthetic_demo", "is_synthetic_demo": true }
+      }
+    },
+    {
+      "id": "COMP-E",
+      "title": "Scenario E — Corporate BEC (Multi-Signal: Message + Financial)",
+      "submission": {
+        "contract_version": "1.1",
+        "submission_id": "DEMO-02",
+        "submitted_at": "2026-12-10T15:00:00Z",
+        "channel": "email",
+        "content": {
+          "subject": "Supplier Bank Change",
+          "body": "Effective immediately, redirect all upcoming supplier settlements to our new offshore routing number.",
+          "urls": [],
+          "raw_headers": null
+        },
+        "sender": {
+          "sender_id": "SENDER-01",
+          "display_name": "Accounts Team",
+          "email_address": "accounts@example.invalid",
+          "phone_number": null,
+          "claimed_organization": "Example Ltd",
+          "known_sender": "unknown"
+        },
+        "context": {
+          "user_initiated_contact": "unknown",
+          "expected_communication": "unknown",
+          "claimed_transaction_id": "TX-101",
+          "vendor_id": "VENDOR-101",
+          "invoice_id": "INV-104",
+          "beneficiary_id": "BEN-002",
+          "amount_minor": 3200000,
+          "currency": "INR"
+        },
+        "attachments": [],
+        "provenance": { "input_mode": "synthetic_demo", "is_synthetic_demo": true }
+      }
+    },
+    {
+      "id": "COMP-F",
+      "title": "Scenario F — Legitimate Financial Communication",
+      "submission": {
+        "contract_version": "1.1",
+        "submission_id": "COMP-F-LEGIT-FIN",
+        "submitted_at": "2026-12-15T10:05:00Z",
+        "channel": "email",
+        "content": {
+          "subject": "Invoice INV-402",
+          "body": "Please find attached monthly invoice INV-402 for cloud infrastructure services.",
+          "urls": [],
+          "raw_headers": "Authentication-Results: mx.example.invalid; spf=pass; dkim=pass; dmarc=pass"
+        },
+        "sender": {
+          "sender_id": "SENDER-COMP-F",
+          "display_name": "Billing Team",
+          "email_address": "billing@vendor.invalid",
+          "known_sender": "yes"
+        },
+        "context": {},
+        "attachments": [],
+        "provenance": { "input_mode": "synthetic_demo", "is_synthetic_demo": true }
+      }
+    },
+    {
+      "id": "COMP-G",
+      "title": "Scenario G — Long HTML Email with Middle Credential Harvest",
+      "submission": {
+        "contract_version": "1.1",
+        "submission_id": "COMP-G-LONG-HTML",
+        "submitted_at": "2026-12-15T10:06:00Z",
+        "channel": "email",
+        "content": {
+          "subject": "Quarterly Update",
+          "body": "<html><body><script>ignoreMe()</script><p>Thank you for reviewing the quarterly infrastructure reliability summary and cloud service metrics for your review. Thank you for reviewing the quarterly infrastructure reliability summary and cloud service metrics for your review. Thank you for reviewing the quarterly infrastructure reliability summary and cloud service metrics for your review. Thank you for reviewing the quarterly infrastructure reliability summary and cloud service metrics for your review. Thank you for reviewing the quarterly infrastructure reliability summary and cloud service metrics for your review. Thank you for reviewing the quarterly infrastructure reliability summary and cloud service metrics for your review.</p><p><b>Action required:</b> Please reply with your &#79;&#84;&#80; now to complete the adjustment.</p><p>Thank you for reviewing the quarterly infrastructure reliability summary and cloud service metrics for your review. Thank you for reviewing the quarterly infrastructure reliability summary and cloud service metrics for your review. Thank you for reviewing the quarterly infrastructure reliability summary and cloud service metrics for your review.</p></body></html>",
+          "urls": [],
+          "raw_headers": null
+        },
+        "sender": {
+          "sender_id": "SENDER-COMP-G",
+          "email_address": "updates@other.invalid",
+          "known_sender": "unknown"
+        },
+        "context": {},
+        "attachments": [],
+        "provenance": { "input_mode": "synthetic_demo", "is_synthetic_demo": true }
+      }
+    },
+    {
+      "id": "COMP-H",
+      "title": "Scenario H — Missing Model Artifact Fallback",
+      "submission": {
+        "contract_version": "1.1",
+        "submission_id": "COMP-H-FALLBACK",
+        "submitted_at": "2026-12-15T10:07:00Z",
+        "channel": "sms",
+        "content": {
+          "subject": null,
+          "body": "Please reply with your OTP now.",
+          "urls": [],
+          "raw_headers": null
+        },
+        "sender": { "sender_id": "SENDER-COMP-H", "known_sender": "no" },
+        "context": {},
+        "attachments": [],
+        "provenance": { "input_mode": "synthetic_demo", "is_synthetic_demo": true }
+      }
+    }
+  ]
+}

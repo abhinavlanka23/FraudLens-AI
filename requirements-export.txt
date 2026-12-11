@@ -1,0 +1,7 @@
+# FraudLens AI — Training & ONNX Export Dependencies (Development / Offline Build Only)
+# Not required for lightweight production/demo runtime inference (see requirements.txt).
+-r requirements.txt
+torch>=2.2.0
+transformers>=4.40.0
+onnx>=1.16.0
+scikit-learn>=1.4.0

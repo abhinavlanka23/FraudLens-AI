@@ -122,13 +122,23 @@ class TestMessageAnalyzer(unittest.TestCase):
             self.assertEqual(res.findings, [])
             self.assertTrue(len(res.missing_information) >= 1)
 
-    def test_missing_model_artifact_returns_unavailable(self) -> None:
+    def test_missing_model_artifact_returns_partial_with_independent_secret_check(self) -> None:
         sub, ctx = self._load_fixture("01_otp.json")
         missing_path = DEFAULT_MODEL_PATH.parent / "does_not_exist_model.json"
-        res = analyze(sub, ctx, model_path=missing_path)
+        missing_dir = DEFAULT_MODEL_PATH.parent / "does_not_exist_dir"
+        res = analyze(
+            sub,
+            ctx,
+            model_path=missing_path,
+            general_dir=missing_dir,
+            contextual_dir=missing_dir,
+            contextual_onnx_dir=missing_dir,
+        )
         validate_member1_module_result(res)
-        self.assertEqual(res.status, "unavailable")
-        self.assertEqual(res.findings, [])
+        self.assertEqual(res.status, "partial")
+        self.assertEqual([f.code for f in res.findings], ["SECRET_DISCLOSURE_REQUEST"])
+        self.assertEqual(res.findings[0].status, "FAIL")
+        self.assertEqual(res.findings[0].severity, "CRITICAL")
         self.assertTrue(len(res.missing_information) >= 1)
 
 

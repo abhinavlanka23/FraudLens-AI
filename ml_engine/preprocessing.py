@@ -11,6 +11,8 @@ Rules:
 from __future__ import annotations
 
 from dataclasses import dataclass
+import html
+from html.parser import HTMLParser
 import re
 import unicodedata
 from typing import Optional
@@ -304,3 +306,126 @@ def detect_secret_disclosure_request(
         matched_rules=[],
         reason="No explicit secret disclosure request detected.",
     )
+
+
+# ---------------------------------------------------------------------------
+# Phase 3: Transformer-Safe HTML Extraction & Unicode Normalization
+# ---------------------------------------------------------------------------
+
+_IGNORED_HTML_TAGS = frozenset({"script", "style", "noscript", "template", "svg", "head"})
+_BLOCK_HTML_TAGS = frozenset({
+    "p", "div", "br", "hr", "li", "ul", "ol", "tr", "td", "th",
+    "h1", "h2", "h3", "h4", "h5", "h6", "blockquote", "section",
+    "article", "header", "footer", "pre", "table",
+})
+_HTML_LIKELY_RE = re.compile(r"<[a-zA-Z!/][^>]*>|&(?:#\d+|#x[0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]+);")
+_ZERO_WIDTH_RE = re.compile(r"[\u200b\u200c\u200d\ufeff\u2060\u00ad]")
+_UNUSUAL_WS_RE = re.compile(r"[\u00a0\u1680\u2000-\u200a\u202f\u205f\u3000]")
+_INLINE_WS_RE = re.compile(r"[^\S\n]+")
+_MULTI_NEWLINE_RE = re.compile(r"\n{2,}")
+_SENTENCE_BOUNDARY_RE = re.compile(r"(?<=[.!?])\s+|\n+")
+
+
+class _HtmlVisibleTextExtractor(HTMLParser):
+    """Lightweight, safe HTML-to-text extractor using Python stdlib HTMLParser.
+
+    - Never executes embedded HTML/JavaScript or fetches remote resources.
+    - Strips <script>, <style>, <noscript>, <template>, <svg>, <head>.
+    - Preserves block/paragraph boundaries and separates adjacent elements.
+    - Gracefully handles malformed HTML without raising.
+    """
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self._chunks: list[str] = []
+        self._ignore_depth = 0
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, Optional[str]]]) -> None:
+        t = tag.lower()
+        if t in _IGNORED_HTML_TAGS:
+            self._ignore_depth += 1
+        elif self._ignore_depth == 0:
+            if t in _BLOCK_HTML_TAGS:
+                self._chunks.append("\n")
+            else:
+                self._chunks.append(" ")
+
+    def handle_endtag(self, tag: str) -> None:
+        t = tag.lower()
+        if t in _IGNORED_HTML_TAGS:
+            if self._ignore_depth > 0:
+                self._ignore_depth -= 1
+        elif self._ignore_depth == 0:
+            if t in _BLOCK_HTML_TAGS:
+                self._chunks.append("\n")
+            else:
+                self._chunks.append(" ")
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, Optional[str]]]) -> None:
+        t = tag.lower()
+        if self._ignore_depth == 0 and t in _BLOCK_HTML_TAGS:
+            self._chunks.append("\n")
+
+    def handle_data(self, data: str) -> None:
+        if self._ignore_depth == 0 and data:
+            self._chunks.append(data)
+
+    def handle_comment(self, data: str) -> None:
+        return
+
+    def get_text(self) -> str:
+        return "".join(self._chunks)
+
+
+def extract_visible_text_from_html(text: Optional[str]) -> str:
+    """Extract visible text from HTML while preserving paragraph/sentence boundaries.
+
+    Plain-text messages without HTML tags or entities pass through cleanly.
+    """
+    if not text:
+        return ""
+    raw = str(text)
+    if not _HTML_LIKELY_RE.search(raw):
+        return raw
+
+    parser = _HtmlVisibleTextExtractor()
+    try:
+        parser.feed(raw)
+        parser.close()
+        extracted = parser.get_text()
+    except Exception:
+        extracted = re.sub(r"<[^>]+>", " ", raw)
+
+    # Decode any remaining nested entities safely
+    extracted = html.unescape(extracted)
+    return extracted
+
+
+def normalize_for_transformer(text: Optional[str]) -> str:
+    """Dedicated transformer-safe Unicode & HTML normalization pipeline.
+
+    Preserves negation ('not', 'never', 'don't', 'unless', 'but'), punctuation,
+    casing, sentence boundaries, and financial terminology. Does NOT remove
+    stopwords, stem, lemmatize, or replace URLs/numbers with placeholders.
+    """
+    if not text:
+        return ""
+    cleaned = extract_visible_text_from_html(text)
+    cleaned = _fix_mojibake(cleaned)
+    cleaned = _ZERO_WIDTH_RE.sub("", cleaned)
+    cleaned = _UNUSUAL_WS_RE.sub(" ", cleaned)
+    cleaned = unicodedata.normalize("NFKC", cleaned)
+    # Normalize line endings and collapse excessive spaces while keeping paragraph breaks
+    cleaned = cleaned.replace("\r\n", "\n").replace("\r", "\n")
+    cleaned = _INLINE_WS_RE.sub(" ", cleaned)
+    cleaned = "\n".join(line.strip() for line in cleaned.split("\n"))
+    cleaned = _MULTI_NEWLINE_RE.sub("\n", cleaned)
+    return cleaned.strip()
+
+
+def split_sentences_preserve_context(text: str) -> list[str]:
+    """Split normalized text into sentences without breaking mid-clause."""
+    if not text:
+        return []
+    parts = [p.strip() for p in _SENTENCE_BOUNDARY_RE.split(text) if p.strip()]
+    return parts
