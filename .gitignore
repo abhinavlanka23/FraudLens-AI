@@ -3,6 +3,14 @@ __pycache__/
 *.py[codz]
 *$py.class
 
+# Virtual environments & Frontend build artifacts
+.venv/
+venv/
+frontend/node_modules/
+frontend/dist/
+.env
+data/processed/*_pt_v1/
+
 # C extensions
 *.so
 

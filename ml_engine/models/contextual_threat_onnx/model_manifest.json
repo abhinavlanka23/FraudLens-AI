@@ -1,0 +1,39 @@
+{
+  "model_identifier": "contextual_threat_onnx",
+  "model_version": "contextual-threat-minilm-int8-v1.0",
+  "base_model": "nreimers/MiniLM-L6-H384-uncased",
+  "model_revision": "local-fine-tuned",
+  "architecture": "bert",
+  "license": "Apache-2.0",
+  "labels": [
+    "LEGITIMATE",
+    "SPAM",
+    "PHISHING",
+    "SOCIAL_ENGINEERING",
+    "POTENTIAL_BEC"
+  ],
+  "input_names": [
+    "input_ids",
+    "attention_mask"
+  ],
+  "output_names": [
+    "logits"
+  ],
+  "output_type": "logits",
+  "quantization_method": "dynamic_int8",
+  "max_sequence_length": 192,
+  "validated_threshold": 0.55,
+  "fp32_size_bytes": 91001418,
+  "int8_size_bytes": 23053565,
+  "artifact_filename": "model_int8.onnx",
+  "artifact_sha256": "acd398deb365a905c73191249f86654ac8147261511a36117d21b692a3e89e28",
+  "pt_vs_fp32_val_parity": 1.0,
+  "fp32_vs_int8_val_parity": 1.0,
+  "max_abs_logit_diff_pt_fp32": 6e-06,
+  "export_dependencies": {
+    "torch": "2.8.0",
+    "transformers": "4.57.6",
+    "onnx": "1.19.1",
+    "onnxruntime": "1.19.2"
+  }
+}

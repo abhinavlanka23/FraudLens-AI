@@ -1,0 +1,38 @@
+{
+  "model_identifier": "semantic_intent_onnx",
+  "model_version": "intent-minilm-int8-v1.1",
+  "base_model": "nreimers/MiniLM-L6-H384-uncased",
+  "model_revision": "local-fine-tuned",
+  "architecture": "bert",
+  "license": "Apache-2.0",
+  "labels": [
+    "ACTIVE_HARVEST",
+    "PROTECTIVE_WARNING",
+    "BENIGN",
+    "UNCERTAIN"
+  ],
+  "input_names": [
+    "input_ids",
+    "attention_mask"
+  ],
+  "output_names": [
+    "logits"
+  ],
+  "output_type": "logits",
+  "quantization_method": "dynamic_int8",
+  "max_sequence_length": 192,
+  "validated_threshold": 0.6,
+  "fp32_size_bytes": 90999878,
+  "int8_size_bytes": 23053177,
+  "artifact_filename": "model_int8.onnx",
+  "artifact_sha256": "15afe79ed5ab9d7693f4305b05c81902c4f492840f1d58867d48cf9e42fa46d9",
+  "pt_vs_fp32_val_parity": 1.0,
+  "fp32_vs_int8_val_parity": 1.0,
+  "max_abs_logit_diff_pt_fp32": 3e-06,
+  "export_dependencies": {
+    "torch": "2.8.0",
+    "transformers": "4.57.6",
+    "onnx": "1.19.1",
+    "onnxruntime": "1.19.2"
+  }
+}
