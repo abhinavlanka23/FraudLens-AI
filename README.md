@@ -53,9 +53,7 @@ FusionReport (HTTP 200 JSON) ──► Explainable Threat Report UI (frontend/)
 
 - **Python**: 3.9+ (tested on Python 3.9.6)
 - **Node.js & npm**: Node 18+ / npm 9+ (tested on Node v24.13.0, npm 11.6.2)
-- **Offline Runtime**: Once dependencies in `requirements.txt` (`fastapi`, `pydantic`, `uvicorn`, `onnxruntime`, `tokenizers`, `numpy`) and `ml_engine/models/` ONNX INT8 artifacts are installed, the entire application runs **100% locally and offline** with no PyTorch, external APIs, databases, Redis, or Docker required.
-
-> **Upgraded Message Intelligence (Phases 2–5):** `ml_engine/message_analyzer.py` uses two independent ONNX INT8 `nreimers/MiniLM-L6-H384-uncased` models (`ml_engine/models/semantic_intent_onnx/` and `ml_engine/models/contextual_threat_onnx/`, `21.99 MB` each) with Phase 3 HTML/Unicode preprocessing and contextual windowing, plus automatic fallbacks to deterministic rules and Multinomial Naive Bayes (`FRAUDLENS_INFERENCE_MODE=auto|onnx_int8|onnx_fp32|original|fallback`).
+- **Offline Runtime**: Once dependencies are installed, the entire application runs **100% locally and offline** with no external APIs, databases, Redis, or Docker required.
 
 ---
 

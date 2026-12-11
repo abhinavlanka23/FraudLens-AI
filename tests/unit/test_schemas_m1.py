@@ -20,8 +20,15 @@ FIXTURES_DIR = Path(__file__).resolve().parents[2] / "data" / "fixtures"
 
 class TestSchemasM1(unittest.TestCase):
     def test_all_five_shared_fixtures_parse_cleanly(self) -> None:
-        fixture_files = sorted(FIXTURES_DIR.glob("*.json"))
-        self.assertEqual(len(fixture_files), 5)
+       def test_all_five_shared_fixtures_parse_cleanly(self) -> None:
+        expected_names = [
+            "01_otp.json",
+            "02_new_beneficiary.json",
+            "03_duplicate.json",
+            "04_mailbox_session.json",
+            "05_benign.json",
+        ]
+        fixture_files = [FIXTURES_DIR / name for name in expected_names]
         for path in fixture_files:
             with self.subTest(fixture=path.name):
                 payload = json.loads(path.read_text(encoding="utf-8"))

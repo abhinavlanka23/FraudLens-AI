@@ -1,4 +1,5 @@
 # FraudLens AI v1.1 Dependencies
+# Core Python 3.9+ standard library is used by ml_engine/ and threat_intelligence/.
 # Backend API & Validation (Member 3):
 fastapi>=0.115.0,<1.0.0
 pydantic>=2.9.0,<3.0.0

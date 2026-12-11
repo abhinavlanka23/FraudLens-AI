@@ -122,9 +122,7 @@ FraudLens-AI/
 ## 2. Actual Technology Stack & Dependencies
 
 - **Backend**: Python 3.9+, `fastapi>=0.115.0,<1.0.0`, `pydantic>=2.9.0,<3.0.0`, `uvicorn>=0.30.0,<1.0.0`.
-- **ML & Threat Intelligence**:
-  - **Runtime (`requirements.txt`)**: `onnxruntime>=1.19.0,<2.0.0`, `tokenizers>=0.20.0`, `numpy>=1.26.0`, plus Python 3.9+ standard library (`ml_engine/onnx_inference.py`, `ml_engine/preprocessing.py`, `threat_intelligence/`). Zero PyTorch or network dependency at runtime.
-  - **Training & Export (`requirements-export.txt`)**: `torch`, `transformers`, `onnx`, `scikit-learn` (used offline in `scripts/export_onnx_models.py` to produce `ml_engine/models/*_onnx/model_int8.onnx`).
+- **ML & Threat Intelligence**: Python 3.9+ standard library only (`json`, `math`, `re`, `csv`, `hashlib`, `urllib.parse`, `ipaddress`, `email`, `datetime`). No `scikit-learn`, `pandas`, or external network APIs.
 - **Frontend**: React `^19.0.0`, React DOM `^19.0.0`, Vite `^6.0.0`, `@vitejs/plugin-react ^4.3.4`, plain CSS (`frontend/src/styles.css`), native `fetch` API.
 - **Testing**: `pytest>=7.0.0`, `httpx>=0.27.0` (for FastAPI `TestClient`), and standard-library `unittest`.
 
