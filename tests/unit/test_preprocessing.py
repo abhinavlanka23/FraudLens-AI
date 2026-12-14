@@ -49,6 +49,12 @@ class TestPreprocessing(unittest.TestCase):
             ("Security alert", "We will never ask for your password or PIN."),
             ("Notice", "Your verification code has expired."),
             ("Meeting", "The meeting is at 10 tomorrow."),
+            (
+                "SMS",
+                "Your electricity connection will be disconnected today. Pay the pending amount immediately using this link to avoid service termination. You don't have to send OTP which was sent to you.",
+            ),
+            ("Notice", "You do not need to share your password or PIN."),
+            ("Notice", "There is no need to provide your OTP."),
         ]
         for subject, body in non_requests:
             with self.subTest(body=body):

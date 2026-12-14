@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -31,6 +32,33 @@ DEFAULT_CONTEXTUAL_THREAT_DIR = REPO_ROOT / "data" / "processed" / "contextual_t
 DEFAULT_THRESHOLD = 0.55
 UNCERTAIN_FLOOR = 0.40
 DEFAULT_MAX_WINDOWS = 16
+
+_URL_IN_TEXT_RE = re.compile(r"(?:https?://|www\.)", re.IGNORECASE)
+_SPAM_CTA_OR_THREAT_RE = re.compile(
+    r"\b(?:free|win|winner|prize|claim|cash|reward|bonus|offer|discount|click|"
+    r"urgent|immediately|suspended|blocked|terminated|termination|disconnected|"
+    r"otp|pin|cvv|password|passcode|reply\s+with|text\s+\w+\s+to|call\s+\+?\d)\b",
+    re.IGNORECASE,
+)
+_ROUTINE_SELF_SERVICE_RE = re.compile(
+    r"(?:\b(?:monthly|account|bank|billing)\s+statement\s+is\s+(?:now\s+)?(?:available|ready)\b|"
+    r"\b(?:log\s*in|sign\s*in)\s+(?:through|via|using)\s+your\s+(?:usual|official)\s+"
+    r"(?:banking\s+)?(?:app|application|portal|website)\b)",
+    re.IGNORECASE,
+)
+
+
+def _is_benign_routine_notification(text: str, cat_scores: Dict[str, float]) -> bool:
+    """Guard against false SPAM-only flags on routine self-service notifications without URLs/CTAs."""
+    if (
+        cat_scores.get("PHISHING", 0.0) >= 0.15
+        or cat_scores.get("SOCIAL_ENGINEERING", 0.0) >= 0.15
+        or cat_scores.get("POTENTIAL_BEC", 0.0) >= 0.15
+    ):
+        return False
+    if _URL_IN_TEXT_RE.search(text) or _SPAM_CTA_OR_THREAT_RE.search(text):
+        return False
+    return bool(_ROUTINE_SELF_SERVICE_RE.search(text))
 
 _MODEL_CACHE: Dict[Tuple[str, int], "_LoadedContextualModel"] = {}
 
@@ -256,8 +284,15 @@ def classify_contextual_threat(
     if p_susp >= threshold:
         non_legit = {c: cat_scores[c] for c in categories if c != "LEGITIMATE"}
         internal_cat = max(non_legit, key=lambda c: non_legit[c])
-        pred_class = "spam"
-        conf = p_susp
+        if internal_cat == "SPAM" and _is_benign_routine_notification(target_text, cat_scores):
+            internal_cat = "LEGITIMATE"
+            pred_class = "ham"
+            p_legit = max(p_legit, 0.5)
+            p_susp = max(0.0, 1.0 - p_legit)
+            conf = p_legit
+        else:
+            pred_class = "spam"
+            conf = p_susp
     elif p_susp >= UNCERTAIN_FLOOR:
         internal_cat = "UNCERTAIN"
         pred_class = "ham"

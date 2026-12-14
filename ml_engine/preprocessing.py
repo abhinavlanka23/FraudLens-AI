@@ -44,8 +44,12 @@ _CLAUSE_SPLIT_RE = re.compile(r"[.!?;,\n]+")
 
 _PROTECTIVE_WARNING_RE = re.compile(
     r"\b(?:"
-    r"(?:do\s+not|don'?t|never|please\s+do\s+not|kindly\s+do\s+not)\s+"
-    r"(?:share|disclose|give|send|forward|tell|reveal|reply\s+with|provide|enter)"
+    r"(?:do\s+not|don'?t|never|please\s+do\s+not|kindly\s+do\s+not|"
+    r"should\s+not|shouldn'?t|must\s+not|mustn'?t|can\s*not|can'?t|"
+    r"(?:do\s+not|don'?t|doesn'?t|does\s+not)\s+(?:have|need)\s+to|"
+    r"(?:need|ought)\s+not(?:\s+to)?|no\s+need\s+to|"
+    r"(?:is|are|you'?re)\s+not\s+(?:required|supposed|expected)\s+to)\s+"
+    r"(?:share|disclose|give|send|forward|tell|reveal|reply\s+with|provide|enter|submit)"
     r"|we\s+(?:will\s+)?never\s+ask\s+(?:you\s+)?(?:for|to\s+(?:share|provide|send))"
     r"|no\s+(?:one|representative|employee|staff|bank)\s+will\s+(?:ever\s+)?ask"
     r"|for\s+your\s+security\s+(?:do\s+not|never)"

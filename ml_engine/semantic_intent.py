@@ -46,6 +46,29 @@ _REPORTED_SPEECH_RE = re.compile(
     r"scammer|scam\s+message|during\s+the\s+drill|ticket\s*#|incident\s+log|witness\s+stated)\b",
     re.IGNORECASE,
 )
+_CREDENTIAL_SIGNAL_RE = re.compile(
+    r"\b(?:"
+    r"o\.?\s*t\.?\s*p\.?|one[\s-]+time|"
+    r"pass\s*word|pass\s*code|pass\s*phrase|"
+    r"[mt]?[\s-]?pin|p\.?\s*i\.?\s*n\.?|"
+    r"c\.?\s*v\.?\s*[vc]|"
+    r"2fa|mfa|totp|"
+    r"secrets?|credentials?|recovery|backup|seed|"
+    r"authenticator|hardware\s+key|"
+    r"digits?|codes?|tokens?|phrases?|keys?|challenges?|"
+    r"confirmation\s+string|"
+    r"(?:approval|confirmation|security|verification|one[\s-]+time|temporary|secret)\s+numbers?|"
+    r"(?:three|four|five|six|eight|\d+)[\s-]+digit|"
+    r"numbers?\b(?=\s+(?:that|you|we|from|on|sent|printed|received|popped))|"
+    r"(?:12|24)[\s-]+words?"
+    r")\b",
+    re.IGNORECASE,
+)
+
+
+def _has_credential_signal(text: str) -> bool:
+    """Return True if text mentions any credential, secret, code, digit, or token concept."""
+    return bool(text and _CREDENTIAL_SIGNAL_RE.search(text))
 
 _SESSION_CACHE: Dict[Tuple[str, int], "OnnxTextClassifier"] = {}
 
@@ -319,10 +342,14 @@ def classify_credential_intent(
     scope = "full_message" if plan.total_windows == 1 else "contextual_window"
 
     # 1. Check validated ACTIVE_HARVEST across contextual windows (protective window never suppresses harvest)
-    harvest_windows = [
-        p for p in win_probs_list
-        if _is_validated_harvest(p, harvest_threshold=harvest_threshold)
-    ]
+    harvest_windows = (
+        [
+            p for p in win_probs_list
+            if _is_validated_harvest(p, harvest_threshold=harvest_threshold)
+        ]
+        if _has_credential_signal(target_text)
+        else []
+    )
     if harvest_windows:
         best = max(harvest_windows, key=lambda p: p["ACTIVE_HARVEST"])
         return SemanticIntentResult(
@@ -338,7 +365,7 @@ def classify_credential_intent(
 
     # 2. Check mixed-clause candidates when a single sentence/window mixes protective + harvest
     if body_clean:
-        clauses = _extract_mixed_clause_candidates(body_clean)
+        clauses = [c for c in _extract_mixed_clause_candidates(body_clean) if _has_credential_signal(c)]
         if clauses:
             # Evaluate clauses both with and without subject prefix so benign subjects don't dilute localized requests
             clause_texts = list(clauses)
